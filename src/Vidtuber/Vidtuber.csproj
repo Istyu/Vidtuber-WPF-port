@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Vidtuber</RootNamespace>
+    <AssemblyName>Vidtuber</AssemblyName>
+    <ApplicationIcon>Assets\vidtuber.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <Product>Vidtuber</Product>
+    <Description>C# (WPF) port of Vidtuber, a GUI for yt-dlp</Description>
+    <Copyright>GPLv3 - based on Vidtuber by Gianluca Pernigotto</Copyright>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\vidtuber.png" />
+    <Resource Include="Assets\vidtuber.ico" />
+  </ItemGroup>
+
+</Project>

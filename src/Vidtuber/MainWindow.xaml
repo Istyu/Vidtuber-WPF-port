@@ -1,0 +1,78 @@
+<Window x:Class="Vidtuber.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Vidtuber.Views"
+        xmlns:l="clr-namespace:Vidtuber.Core"
+        Title="Vidtuber" Icon="Assets/vidtuber.ico"
+        Width="900" Height="620" MinWidth="700" MinHeight="480"
+        Closing="Window_Closing">
+    <Window.InputBindings>
+        <KeyBinding Key="O" Modifiers="Ctrl" Command="ApplicationCommands.Open" />
+    </Window.InputBindings>
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Open" Executed="OpenDownloads_Click" />
+    </Window.CommandBindings>
+
+    <DockPanel>
+        <!-- ======================== menu ======================== -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="{l:Tr menu.file}">
+                <MenuItem Header="{l:Tr menu.open_downloads}" InputGestureText="Ctrl+O" Click="OpenDownloads_Click" />
+                <MenuItem Header="{l:Tr menu.change_outdir}" Click="ChangeOutputDir_Click" />
+                <Separator />
+                <MenuItem Header="{l:Tr menu.exit}" InputGestureText="Alt+F4" Click="Exit_Click" />
+            </MenuItem>
+            <MenuItem Header="{l:Tr menu.edit}">
+                <MenuItem x:Name="MenuPaste" Header="{l:Tr menu.paste}" InputGestureText="Ctrl+V" Click="Paste_Click" />
+                <MenuItem x:Name="MenuDelete" Header="{l:Tr menu.delete}" InputGestureText="Del" Click="DeleteSelected_Click" />
+                <MenuItem x:Name="MenuClearAll" Header="{l:Tr menu.clear}" InputGestureText="Shift+Del" Click="ClearAll_Click" />
+            </MenuItem>
+            <MenuItem Header="{l:Tr menu.tools}">
+                <MenuItem Header="{l:Tr menu.ytdlp_version}" Click="YtDlpVersion_Click" />
+                <MenuItem Header="{l:Tr menu.ytdlp_update}" Click="YtDlpUpdate_Click" />
+                <Separator />
+                <MenuItem Header="{l:Tr menu.logs}" InputGestureText="Ctrl+L" Click="OpenLogs_Click" />
+                <Separator />
+                <MenuItem Header="{l:Tr menu.settings}" Click="Settings_Click" />
+            </MenuItem>
+            <MenuItem Header="{l:Tr menu.help}">
+                <MenuItem Header="{l:Tr menu.project}" Click="ProjectPage_Click" />
+                <MenuItem Header="{l:Tr menu.ytdlp_docs}" Click="YtDlpDocs_Click" />
+                <Separator />
+                <MenuItem Header="{l:Tr menu.about}" Click="About_Click" />
+            </MenuItem>
+        </Menu>
+
+        <!-- ======================== toolbar ======================== -->
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar ToolBarTray.IsLocked="True">
+                <Button x:Name="BtnBack" Style="{StaticResource ToolButton}" Content="{l:Tr tb.back}" Click="Back_Click"
+                        ToolTip="{l:Tr tb.back_tip}" />
+                <Button x:Name="BtnForward" Style="{StaticResource ToolButton}" Content="{l:Tr tb.next}" Click="Forward_Click"
+                        ToolTip="{l:Tr tb.next_tip}" />
+                <Separator />
+                <Button x:Name="BtnStart" Style="{StaticResource ToolButton}" Content="{l:Tr tb.download}" Click="Start_Click"
+                        FontWeight="Bold" ToolTip="{l:Tr tb.download_tip}" />
+                <Button x:Name="BtnStop" Style="{StaticResource ToolButton}" Content="{l:Tr tb.stop}" Click="Stop_Click"
+                        ToolTip="{l:Tr tb.stop_tip}" />
+                <Separator />
+                <Button x:Name="BtnClear" Style="{StaticResource ToolButton}" Content="{l:Tr menu.clear}" Click="ClearAll_Click" />
+                <Button Style="{StaticResource ToolButton}" Content="{l:Tr tb.settings}" Click="Settings_Click" />
+            </ToolBar>
+        </ToolBarTray>
+
+        <!-- ======================== status bar ======================== -->
+        <StatusBar DockPanel.Dock="Bottom" x:Name="StatusBarMain">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="{l:Tr status.ready}" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- ======================== panels ======================== -->
+        <Grid>
+            <views:UrlPanel x:Name="UrlPage" />
+            <views:DownloaderPanel x:Name="DownloadPage" Visibility="Collapsed" />
+            <views:ProcessPanel x:Name="ProcessPage" Visibility="Collapsed" />
+        </Grid>
+    </DockPanel>
+</Window>

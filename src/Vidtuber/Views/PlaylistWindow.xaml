@@ -1,0 +1,49 @@
+<Window x:Class="Vidtuber.Views.PlaylistWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Vidtuber.Core"
+        Title="{l:Tr pl.title}" Width="820" Height="460" MinWidth="560" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="10">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="{l:Tr pl.readme}" Padding="12,3" VerticalAlignment="Top"
+                    Margin="10,0,0,0" Click="Readme_Click" />
+            <TextBlock TextWrapping="Wrap" Text="{l:Tr pl.info}" />
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="{l:Tr pl.clear_all}" Padding="12,3" Margin="0,0,20,0" Click="ClearAll_Click" />
+            <Button Content="{l:Tr btn.ok}" Padding="20,3" IsDefault="True" Click="Ok_Click" />
+            <Button Content="{l:Tr btn.cancel}" Padding="20,3" Margin="10,0,0,0" IsCancel="True" />
+        </StackPanel>
+
+        <!-- Add Index/Range (spin_index / spin_range in playlist_indexing.py) -->
+        <GroupBox DockPanel.Dock="Bottom" Header="{l:Tr pl.add_group}" Margin="0,10,0,0" Padding="5">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="{l:Tr pl.index}" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtIndex" Width="60" Text="1" VerticalContentAlignment="Center"
+                             PreviewTextInput="Digits_PreviewTextInput" TextChanged="TxtIndex_TextChanged" />
+                    <Button x:Name="BtnAddIndex" Content="{l:Tr pl.add}" Padding="12,2" Margin="5,0,25,0"
+                            ToolTip="{l:Tr pl.add_index_tip}" Click="AddIndex_Click" />
+                    <Label Content="{l:Tr pl.range}" VerticalAlignment="Center" />
+                    <TextBox x:Name="TxtRange" Width="60" Text="2" VerticalContentAlignment="Center"
+                             PreviewTextInput="Digits_PreviewTextInput" />
+                    <Button x:Name="BtnAddRange" Content="{l:Tr pl.add}" Padding="12,2" Margin="5,0,0,0"
+                            ToolTip="{l:Tr pl.add_range_tip}" Click="AddRange_Click" />
+                </StackPanel>
+                <TextBlock x:Name="LblStatus" FontWeight="Bold" Margin="5,6,5,0" Text="{l:Tr pl.add_group}" />
+            </StackPanel>
+        </GroupBox>
+
+        <DataGrid x:Name="RowsGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                  HeadersVisibility="Column" SelectionMode="Single" SelectionChanged="RowsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="{l:Tr col.playlist}" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="45" />
+                <DataGridTextColumn Header="{l:Tr col.url}" Binding="{Binding Url}" IsReadOnly="True" Width="200" />
+                <DataGridTextColumn Header="{l:Tr col.title}" Binding="{Binding Title}" IsReadOnly="True" Width="200" />
+                <DataGridTextColumn Header="{l:Tr col.type}" Binding="{Binding UrlType}" IsReadOnly="True" Width="80" />
+                <DataGridTextColumn Header="{l:Tr col.index}" Binding="{Binding Items, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

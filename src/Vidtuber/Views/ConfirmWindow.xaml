@@ -1,0 +1,28 @@
+<Window x:Class="Vidtuber.Views.ConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Vidtuber.Core"
+        Title="{l:Tr confirm.title}" Width="820" Height="520" MinWidth="500" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="10">
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,10" Text="{l:Tr confirm.info}" />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="{l:Tr btn.reset}" Padding="12,3" Margin="0,0,20,0" Click="Reset_Click" />
+            <Button Content="{l:Tr btn.start}" Padding="20,3" IsDefault="True" Click="Ok_Click" />
+            <Button Content="{l:Tr btn.cancel}" Padding="20,3" Margin="10,0,0,0" IsCancel="True" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Items">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock FontWeight="Bold" Text="{Binding Header}" TextTrimming="CharacterEllipsis" />
+                            <TextBox Text="{Binding Command, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap"
+                                     AcceptsReturn="False" FontFamily="Consolas" Margin="0,3,0,0" MinHeight="60" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,14 @@
+<Window x:Class="Vidtuber.Views.CountDownWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Vidtuber.Core"
+        Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Topmost="True">
+    <StackPanel Margin="15">
+        <TextBlock x:Name="TxtMessage" FontSize="14" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,20" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{l:Tr btn.cancel}" Padding="20,3" IsCancel="True" IsDefault="True" />
+            <Button Content="{l:Tr btn.ok}" Padding="20,3" Margin="10,0,0,0" Click="Ok_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>
