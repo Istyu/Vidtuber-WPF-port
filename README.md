@@ -8,6 +8,8 @@ This is an **unofficial, independent port** for Windows. It is not affiliated wi
 or endorsed by the original author. Please report problems with this port here,
 not to the original project.
 
+![Vidtuber WPF port – main window](Vidtuber.png)
+
 ## Features
 
 - Add URLs by drag & drop, paste (Ctrl+V) or typing; metadata is fetched with yt-dlp
